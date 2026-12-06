@@ -1,0 +1,43 @@
+rules_version = '2';
+
+// Дерекқордың қорғаныс ережелері.
+// Firebase консолі → Firestore Database → Rules бөліміне осы файлды ТОЛЫҚ қойып, Publish бас.
+// Бұл ережені ОҚУШЫ сайты да, ОҚЫТУШЫ сайты да қолданады (бір Firebase жобасы).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Виртуалдық зертхананың оқытушылары.
+    // Жаңа оқытушы қосқанда: оның поштасын осы тізімге ЖӘНЕ assets/fb.js ішіндегі OQYTUSHY тізіміне қос.
+    function oqytushyMa() {
+      return request.auth != null && request.auth.token.email in ["admin@mathpro.app"];
+    }
+
+    // ===== Виртуалдық зертхана =====
+    // Оқушының нәтижесі: оқушы тек өзінікін оқиды/жазады, оқытушы бәрін оқиды және өшіреді.
+    match /sciencelab/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+      allow read, delete: if oqytushyMa();
+    }
+
+    // Оқытушы қойған бағалар: оқушы тек өз бағасын ОҚИДЫ (өзгерте алмайды),
+    // бағаны тек оқытушы қояды және өзгертеді.
+    match /sciencelab_baga/{uid} {
+      allow read: if (request.auth != null && request.auth.uid == uid) || oqytushyMa();
+      allow write: if oqytushyMa();
+    }
+
+    // Рейтинг: әр оқушының қысқаша нәтижесі (аты, ұпайы, орындаған тәжірибе саны).
+    // Кірген кез келген адам оқиды, әр оқушы тек өз жолын жазады, оқытушы өшіре алады.
+    match /sciencelab_reiting/{uid} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && request.auth.uid == uid;
+      allow delete: if oqytushyMa();
+    }
+
+    // Қай тәжірибе ашық, қайсысы жабық: бәрі оқиды, тек оқытушы өзгертеді.
+    match /sciencelab_baptau/{qujat} {
+      allow read: if true;
+      allow write: if oqytushyMa();
+    }
+  }
+}

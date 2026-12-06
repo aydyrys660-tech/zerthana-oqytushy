@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Оқытушы бөлімі · Виртуалдық зертхана</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=15">
+<script src="assets/icons.js?v=15"></script>
+<script src="assets/catalog.js?v=15"></script>
+<style>
+.adm{flex:1;margin:0 var(--pad);padding:34px 0 60px}
+.adm h1{font:400 40px/1.1 var(--serif);letter-spacing:-.02em;margin:12px 0 6px}
+.tabs{display:flex;gap:28px;border-bottom:1px solid var(--line);margin:26px 0 26px}
+.tabs button{padding:0 0 12px;font-size:16px;color:var(--mut);border-bottom:1px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:30px}
+.cards div{padding:18px 20px 20px 0}
+.cards div + div{padding-left:20px;border-left:1px solid var(--line)}
+.cards small{display:block;font:500 11.5px var(--mono);letter-spacing:.12em;color:var(--mut);text-transform:uppercase}
+.cards b{display:block;font:400 42px/1.1 var(--serif);margin-top:8px}
+.cards span{font-size:13px;color:var(--dim)}
+.grid2{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 32px;margin-bottom:34px}
+@media (max-width:1180px){.grid2{grid-template-columns:1fr 1fr}}
+.exp h3{font:400 24px var(--serif);margin:10px 0 12px}
+.tool{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.tool input,.tool select{background:transparent;border:1px solid var(--line2);border-radius:3px;padding:10px 12px;color:var(--ink);font:400 15px var(--sans);outline:none}
+.tool select option{background:var(--bg2)}
+.tool input{flex:1;min-width:200px}
+table.st{width:100%;border-collapse:collapse;font-size:14.5px}
+table.st th{font:500 11.5px var(--mono);letter-spacing:.1em;color:var(--mut);text-transform:uppercase;text-align:left;padding:10px 8px;border-bottom:1px solid var(--line2);white-space:nowrap}
+table.st td{padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.st tr.r{cursor:pointer}
+table.st tr.r:hover td{background:rgba(236,233,227,.03)}
+table.st td.n{font-family:var(--mono)}
+.tg{font:400 12.5px var(--mono);white-space:nowrap}
+.tg.ok{color:var(--ok)}.tg.mid{color:var(--acc)}.tg.no{color:var(--dim)}
+.det{border:1px solid var(--line2);padding:24px;margin-top:22px}
+.det h2{font:400 30px var(--serif)}
+.det .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:18px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.sw b{font:400 22px var(--serif)}
+.sw small{display:block;color:var(--mut);font-size:13.5px}
+.gate{max-width:420px;margin:60px auto}
+.f{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.f label{font:500 11.5px var(--mono);letter-spacing:.12em;color:var(--mut);text-transform:uppercase}
+.f input{background:transparent;border:1px solid var(--line2);border-radius:3px;padding:12px 14px;color:var(--ink);font:400 16px var(--sans);outline:none}
+.err{color:var(--bad);font-size:14px;min-height:20px;margin-bottom:10px}
+.hide{display:none}
+/* бағалау кестесі */
+table.bt td{padding:8px 6px}
+table.bt select,table.bt input{background:transparent;border:1px solid var(--line2);border-radius:3px;padding:7px 8px;color:var(--ink);font:500 14px var(--mono);outline:none}
+table.bt select option{background:var(--bg2)}
+table.bt select.set{border-color:var(--acc);color:var(--acc)}
+table.bt input{font:400 14px var(--sans);width:100%;min-width:180px}
+table.bt small{display:block;font:400 11.5px var(--mono);color:var(--dim);margin-top:3px;white-space:nowrap}
+.role-tag{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#1b2a3a;background:var(--acc);padding:3px 8px;border-radius:2px;margin-left:4px}
+/* --- оқытушы сайты: бүйір мәзір + жұмыс аймағы --- */
+.app{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:100vh}
+body:not(.in) .side{display:none}
+body:not(.in) .app{grid-template-columns:1fr}
+.side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:14px;padding:26px 18px;background:rgba(8,12,30,.55);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-right:1px solid var(--cardB)}
+.logo span small{display:block;font:500 10.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin-top:2px}
+.logo span{line-height:1.1;font-size:19px}
+.tabs.vert{display:flex;flex-direction:column;gap:6px;border:0;margin:18px 0 0}
+.tabs.vert button{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;border:0;margin:0;text-align:left;font-size:15px;color:var(--mut);transition:background .15s,color .15s}
+.tabs.vert button:hover{background:rgba(255,255,255,.06);color:var(--ink)}
+.tabs.vert button.on{background:linear-gradient(135deg,rgba(255,210,122,.2),rgba(167,139,250,.16));color:var(--ink);box-shadow:inset 0 0 0 1px rgba(255,210,122,.3)}
+.side .me{margin-top:auto;display:flex;flex-direction:column;gap:10px;font-size:13px;color:var(--mut)}
+.side .site{font-size:14px;color:var(--mut);padding:10px 14px;border-radius:12px;border:1px dashed var(--cardB);text-align:center}
+.side .site:hover{color:var(--ink);border-color:var(--acc)}
+.side .menu-btn{display:none}
+.adm{margin:0!important;padding:34px clamp(18px,3vw,44px) 60px!important}
+.phead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:24px}
+.charts{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;margin-bottom:24px}
+.charts .sec{background:var(--card);border:1px solid var(--cardB);border-radius:var(--rad);padding:18px;box-shadow:var(--shadow)}
+.gbar{display:grid;grid-template-columns:80px 1fr 52px;gap:4px 12px;align-items:center;margin:14px 0}
+.gbar i{height:12px;border-radius:12px;background:rgba(255,255,255,.08);position:relative;overflow:hidden}
+.gbar i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--c);border-radius:12px;box-shadow:0 0 16px var(--c)}
+.gbar b{font:600 14px var(--mono);text-align:right}.gbar small{grid-column:2;font:400 12px var(--mono);color:var(--dim)}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;height:170px;align-items:end;margin-top:12px}
+.wk div{display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.wk i{width:100%;height:var(--h);min-height:4px;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,var(--acc),#a78bfa);box-shadow:0 0 18px rgba(167,139,250,.35)}
+.wk b{font:600 13px var(--mono)}.wk span{font:400 12px var(--mono);color:var(--dim)}
+@media (max-width:900px){.app{grid-template-columns:1fr}.side{position:relative;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px}.tabs.vert{flex-direction:row;flex-wrap:wrap;margin:0}.side .me{margin:0;flex-direction:row;align-items:center}.charts{grid-template-columns:1fr}}
+.warn{border:1px solid var(--bad);color:var(--bad);padding:12px 14px;font-size:14px;margin-bottom:16px}
+.scroll{overflow-x:auto}
+@media (max-width:900px){.cards{grid-template-columns:1fr 1fr}.cards div:nth-child(3){padding-left:0;border-left:0}.grid2,.det .cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-exp="">
+<!-- ОҚЫТУШЫ (ӘКІМШІ) САЙТЫ: оқушы сайтынан мүлдем бөлек (өз мекенжайы, өз кіруі).
+     Екі сайт бір Firebase серверіне қосылған: оқушы жазған нәтиже осында бірден көрінеді. -->
+<div class="app" id="app">
+  <aside class="side">
+    <a class="logo" href="index.html"><i></i><span>Виртуалдық зертхана<small>оқытушы панелі</small></span></a>
+    <nav class="tabs vert">
+      <button data-t="sh" class="on"><svg viewBox="0 0 48 48" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 40V22M18 40V10M30 40V26M42 40V16"/></svg>Шолу</button>
+      <button data-t="oq"><svg viewBox="0 0 48 48" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="16" r="7"/><path d="M4 40c1-8 7-12 14-12s13 4 14 12"/><circle cx="35" cy="18" r="5"/><path d="M33 28c6 0 10 4 11 10"/></svg>Оқушылар</button>
+      <button data-t="bg"><svg viewBox="0 0 48 48" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="6" width="32" height="36" rx="4"/><path d="M16 16h16M16 24h10M16 32h6"/><path d="M30 34l3 3 6-7"/></svg>Бағалау</button>
+      <button data-t="bt"><svg viewBox="0 0 48 48" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="36" height="10" rx="5"/><circle cx="35" cy="15" r="3"/><rect x="6" y="28" width="36" height="10" rx="5"/><circle cx="13" cy="33" r="3"/></svg>Тәжірибелер</button>
+    </nav>
+    <div class="me"><span class="mono" id="who"></span><a class="b2" href="#" id="out" style="display:none">Шығу</a></div>
+    <a class="site" id="siteLink" href="#" target="_blank" rel="noopener">Оқушы сайтын ашу ↗</a>
+    <button class="menu-btn" aria-label="Мәзір">≡</button>
+  </aside>
+
+<main class="adm">
+  <!-- Кіру -->
+  <div class="gate hide" id="gate">
+    <a class="logo" href="index.html" style="margin-bottom:26px"><i></i><span>Виртуалдық зертхана<small>оқытушы панелі</small></span></a>
+    <h1>Оқытушыға кіру</h1>
+    <p class="mut" style="margin-bottom:24px">Бұл — оқытушылардың жеке сайты. Оқытушы аккаунтымен кіріңіз.</p>
+    <div class="f"><label>Оқытушы логині</label><input id="gL" autocomplete="username"></div>
+    <div class="f"><label>Құпия сөз</label><input id="gP" type="password" autocomplete="current-password"></div>
+    <div class="f hide" id="gP2w"><label>Құпия сөзді қайтала</label><input id="gP2" type="password" autocomplete="new-password"></div>
+    <p class="err" id="gE"></p>
+    <button class="b1" id="gB" style="width:100%">Кіру →</button>
+    <p class="mut" style="margin-top:16px;font-size:14px;text-align:center" id="gSw">Бірінші рет кіресіз бе? <a href="#" id="gTo" style="color:var(--acc);text-decoration:underline">Оқытушы ретінде тіркелу</a></p>
+  </div>
+
+  <!-- Панель -->
+  <div id="panel" class="hide">
+    <div class="phead"><div><div class="kick">Оқытушы панелі</div>
+    <h1>Оқушылар, тәжірибелер және бағалар</h1>
+    <p class="mut" id="upd">Жүктеліп жатыр…</p></div><button class="b2" id="rf2">↻ Жаңарту</button></div>
+
+    <section id="t-sh">
+      <div class="cards" id="cards"></div>
+      <div class="charts"><div class="sec"><h4>Сыныптар бойынша орындалу <span>барлық оқушы</span></h4><div id="chG"></div></div>
+        <div class="sec"><h4>Соңғы 7 күн <span>тәжірибе ашылған рет</span></h4><div id="chW" class="wk"></div></div></div>
+      <div class="grid2" id="exps"></div>
+      <div class="sec"><h4>Үздік оқушылар <span>ұпай бойынша</span></h4><div id="top"></div></div>
+    </section>
+
+    <section id="t-oq" class="hide">
+      <div class="tool"><input id="q" placeholder="Аты немесе логин бойынша іздеу"><select id="so"><option value="upai">Ұпай бойынша</option><option value="aty">Аты бойынша</option><option value="songy">Соңғы белсенділік</option></select>
+        <button class="b2" id="rf">↻ Жаңарту</button><button class="b2" id="csv">CSV жүктеу</button></div>
+      <div class="scroll"><table class="st"><thead><tr><th>Оқушы</th><th>Ұпай</th><th>7-сынып</th><th>8-сынып</th><th>9-сынып</th><th>«Неге?»</th><th>Баға</th><th>Соңғы</th></tr></thead><tbody id="tb"></tbody></table></div>
+      <div id="det"></div>
+    </section>
+
+    <!-- БАҒАЛАУ: оқытушы әр тәжірибеге 5 балдық баға қояды -->
+    <section id="t-bg" class="hide">
+      <p class="mut" style="max-width:760px;margin-bottom:14px;font-size:14.5px">Әр тәжірибеге 2–5 баға қой. Жүйе бағаны <b style="color:var(--ink);font-weight:500">ұсынады</b>, бірақ шешімді оқытушы қабылдайды:
+        <b style="color:var(--ink);font-weight:500">5</b> — тәжірибе орындалды және «Неге?» сұрағына дұрыс жауап берді, <b style="color:var(--ink);font-weight:500">4</b> — тәжірибе орындалды, <b style="color:var(--ink);font-weight:500">3</b> — басталды, бірақ аяқталмады.
+        Қорытынды баға — қойылған бағалардың орташасы, оны да өзгертуге болады. Баға бірден сақталады, оқушы оны өз профилінен көреді.</p>
+      <div id="bWarn"></div>
+      <div class="tool"><input id="bq" placeholder="Аты немесе логин бойынша іздеу"><select id="bS"><option value="7" selected>7-сынып (16)</option><option value="8">8-сынып (17)</option><option value="9">9-сынып (17)</option><option value="">Барлық сынып (50 тәжірибе)</option></select><button class="b2" id="bAuto">Бос орындарға ұсынылған бағаны қою</button><button class="b2" id="bCsv">Бағаларды CSV жүктеу</button></div>
+      <div class="scroll"><table class="st bt"><thead id="bth"></thead><tbody id="btb"></tbody></table></div>
+    </section>
+
+    <section id="t-bt" class="hide">
+      <p class="mut" style="max-width:640px;margin-bottom:10px">Жабылған тәжірибені оқушылар аша алмайды: «Уақытша жабық» деген жазу шығады. Өзгеріс бірден барлығына көрінеді.</p>
+      <div id="sws"></div>
+    </section>
+  </div>
+</main>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="assets/fb.js?v=15"></script>
+<script>
+const $ = (id) => document.getElementById(id), Y = window.SLsync;
+// ОҚУШЫ САЙТЫНЫҢ МЕКЕНЖАЙЫ: GitHub-қа жүктегеннен кейін осы жерге жазыңыз
+const OQUSHY_SAIT = "https://aydyrys660-tech.github.io/virtualdyq-zerthana/";
+$("siteLink").href = OQUSHY_SAIT;
+document.querySelector(".menu-btn").onclick = () => document.querySelector(".side").classList.toggle("open");
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+// Тәжірибелер тізімі assets/catalog.js файлында (бір жерде)
+const EXP = {};
+window.SLcat.EXP.forEach(e => EXP[e.k] = { n: `${e.g}-сынып №${e.no}`, t: e.n, s: e.s, done: e.done, part: (d) => d ? e.part(d) : "", e });
+const SUBJ = window.SLcat.SUBJ, SK = Object.keys(SUBJ);
+const subjDone = (o, s) => window.SLcat.bySubj(s).filter(e => e.done(o.tajiribe[e.k])).length;
+const KEYS = Object.keys(EXP);
+let ALL = [], SET = {}, BAGA = {}, bagaOk = true;   // BAGA[uid] = { bagalar: {k: {b}}, qorytyndy, pikir }
+
+/* ---------- кіру ---------- */
+Y.onReady(start);
+function start() {
+  const u = Y.user;
+  if (!Y.oqytushyMa(u)) { $("gate").classList.remove("hide"); $("panel").classList.add("hide"); if (u) $("gE").textContent = "Бұл оқушы аккаунты. Оқытушы ретінде кір."; $("gL").focus(); return; }
+  $("gate").classList.add("hide"); $("panel").classList.remove("hide"); document.body.classList.add("in");
+  $("who").textContent = "оқытушы · " + u.email.split("@")[0]; $("out").style.display = "";
+  load();
+}
+$("out").onclick = (e) => { e.preventDefault(); Y.auth.signOut().then(() => location.reload()); };
+// Тіркелу режимі: оқытушы бірінші рет кіргенде өз құпия сөзін қояды.
+// Тек оқытушылар тізіміндегі логин (assets/fb.js → OQYTUSHY) тіркеле алады, әрқайсысы бір рет қана.
+let REG = false;
+function mode(r) {
+  REG = r; $("gE").textContent = ""; $("gB").disabled = false;
+  $("gP2w").classList.toggle("hide", !r);
+  document.querySelector("#gate h1").textContent = r ? "Оқытушы тіркелуі" : "Оқытушыға кіру";
+  $("gB").textContent = r ? "Тіркелу →" : "Кіру →";
+  $("gP").autocomplete = r ? "new-password" : "current-password";
+  $("gSw").innerHTML = r ? 'Аккаунтыңыз бар ма? <a href="#" id="gTo" style="color:var(--acc);text-decoration:underline">Кіру</a>'
+    : 'Бірінші рет кіресіз бе? <a href="#" id="gTo" style="color:var(--acc);text-decoration:underline">Оқытушы ретінде тіркелу</a>';
+  $("gTo").onclick = (e) => { e.preventDefault(); mode(!REG); };
+}
+$("gTo").onclick = (e) => { e.preventDefault(); mode(true); };
+function register() {
+  const l = $("gL").value.trim().toLowerCase(), p = $("gP").value, p2 = $("gP2").value; $("gE").textContent = "";
+  const fail = (t) => { $("gB").disabled = false; $("gB").textContent = "Тіркелу →"; $("gE").textContent = t; };
+  if (!l || !p) return fail("Логин мен құпия сөзді жаз.");
+  if (!Y.OQYTUSHY.includes(Y.poshta(l))) return fail("Бұл логин оқытушылар тізімінде жоқ. Оқытушы логині: " + Y.OQYTUSHY.map(e => e.split("@")[0]).join(", "));
+  if (p.length < 6) return fail("Құпия сөз кемінде 6 таңба болсын.");
+  if (p !== p2) return fail("Құпия сөздер сәйкес емес.");
+  $("gB").disabled = true; $("gB").textContent = "Күте тұр…";
+  Y.auth.createUserWithEmailAndPassword(Y.poshta(l), p).then(() => location.reload()).catch((e) => {
+    if (e && e.code === "auth/email-already-in-use") { mode(false); $("gE").textContent = "Бұл оқытушы бұрын тіркелген. Құпия сөзбен кіріңіз."; }
+    else fail("Тіркелу сәтсіз: " + ((e && e.code) || "қате"));
+  });
+}
+function gate() {
+  if (REG) return register();
+  const l = $("gL").value.trim().toLowerCase(), p = $("gP").value; $("gE").textContent = "";
+  if (!l || !p) { $("gE").textContent = "Логин мен құпия сөзді жаз."; return; }
+  $("gB").disabled = true; $("gB").textContent = "Күте тұр…";
+  const fail = (t) => { $("gB").disabled = false; $("gB").textContent = "Кіру →"; $("gE").textContent = t; };
+  Y.auth.signInWithEmailAndPassword(Y.poshta(l), p).then((c) => {
+    // оқушы аккаунтымен оқытушы бөліміне кіруге болмайды
+    if (Y.oqytushyMa(c.user)) location.reload();
+    else Y.auth.signOut().then(() => fail("Бұл оқушы аккаунты. Оқушылар оқушы бөлімінен кіреді."));
+  }).catch(() => fail("Логин немесе құпия сөз қате."));
+}
+$("gB").onclick = gate; $("gP").onkeydown = $("gP2").onkeydown = (e) => { if (e.key === "Enter") gate(); };
+
+/* ---------- қойындылар ---------- */
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x === b));
+  ["sh", "oq", "bg", "bt"].forEach(t => $("t-" + t).classList.toggle("hide", t !== b.dataset.t));
+});
+
+/* ---------- деректер ---------- */
+function ms(v) { if (!v) return 0; if (typeof v === "number") return v; if (v.toMillis) return v.toMillis(); return 0; }
+function ago(t) {
+  if (!t) return "—"; const s = (Date.now() - t) / 1000;
+  if (s < 3600) return Math.max(1, Math.round(s / 60)) + " мин бұрын";
+  if (s < 86400) return Math.round(s / 3600) + " сағ бұрын";
+  if (s < 86400 * 30) return Math.round(s / 86400) + " күн бұрын";
+  return new Date(t).toLocaleDateString("kk-KZ");
+}
+function load() {
+  $("upd").textContent = "Жүктеліп жатыр…";
+  Promise.all([Y.db.collection("sciencelab").get(), Y.db.collection("sciencelab_baptau").doc("negizgi").get()]).then(([q, s]) => {
+    ALL = q.docs.map(d => { const x = d.data(); return { uid: d.id, aty: x.aty || x.login || "—", login: x.login || "", upai: x.upai || 0, tajiribe: x.tajiribe || {}, suraq: x.suraq || {}, jetistik: x.jetistik || {}, kirgen: x.kirgen || {}, songy: ms(x.songy), tirkelgen: ms(x.tirkelgen) }; });
+    SET = s.exists ? s.data() : {};
+    $("upd").textContent = `Соңғы жаңарту: ${new Date().toLocaleTimeString("kk-KZ").slice(0, 5)} · ${ALL.length} оқушы`;
+    // бағаларды бөлек жүктейміз: ереже жаңартылмаса да панельдің қалғаны жұмыс істейді
+    return Y.db.collection("sciencelab_baga").get().then(b => { BAGA = {}; b.docs.forEach(d => BAGA[d.id] = d.data()); bagaOk = true; })
+      .catch(() => { BAGA = {}; bagaOk = false; })
+      .then(() => { overview(); table(); bagalau(); switches(); });
+  }).catch(e => {
+    $("upd").innerHTML = `<span style="color:var(--bad)">Деректер жүктелмеді (${esc(e.code || e.message)}).</span> Firebase ережелеріне firestore.rules файлы толық қойылғанын тексер (NUSKAULYK.md).`;
+  });
+}
+const st = (o, k) => { const d = o.tajiribe[k]; if (EXP[k].done(d)) return ["ok", "орындалды"]; if (d || o.kirgen[k]) return ["mid", EXP[k].part(d) || "басталды"]; return ["no", "—"]; };
+
+function overview() {
+  const n = ALL.length, avg = n ? Math.round(ALL.reduce((a, o) => a + o.upai, 0) / n) : 0;
+  const week = ALL.filter(o => Date.now() - o.songy < 7 * 864e5).length;
+  let qa = 0, qok = 0; ALL.forEach(o => KEYS.forEach(k => { const q = o.suraq[k]; if (q) { qa++; if (q.durys && q.talpynys === 1) qok++; } }));
+  $("cards").innerHTML = [
+    ["Оқушылар", n, "тіркелген"], ["Орташа ұпай", avg, "бір оқушыға"], ["Осы аптада", week, "белсенді оқушы"],
+    ["«Неге?» бірден дұрыс", qa ? Math.round(qok / qa * 100) + "%" : "—", `${qa} жауаптан`],
+  ].map(c => `<div><small>${c[0]}</small><b>${c[1]}</b><span>${c[2]}</span></div>`).join("");
+  // графиктер: сыныптар бойынша орындалу және соңғы 7 күндегі белсенділік
+  $("chG").innerHTML = SK.map(g => { const ks = KEYS.filter(k => EXP[k].s === g), tot = n * ks.length, d = ALL.reduce((a, o) => a + ks.filter(k => EXP[k].done(o.tajiribe[k])).length, 0), pc = tot ? Math.round(d / tot * 100) : 0;
+    return `<div class="gbar" style="--c:${SUBJ[g].c}"><span>${SUBJ[g].n}</span><i style="--w:${pc}%"></i><b>${pc}%</b><small>${d} / ${tot}</small></div>`; }).join("");
+  const days = [...Array(7)].map((_, i) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - 6 + i); return d.getTime(); });
+  const cnt = days.map(t0 => ALL.reduce((a, o) => a + Object.values(o.kirgen || {}).filter(t => t >= t0 && t < t0 + 864e5).length, 0)), mx = Math.max(1, ...cnt);
+  const DN = ["Жс", "Дс", "Сс", "Ср", "Бс", "Жм", "Сб"];
+  $("chW").innerHTML = cnt.map((c, i) => `<div><b>${c}</b><i style="--h:${Math.round(c / mx * 100)}%"></i><span>${DN[new Date(days[i]).getDay()]}</span></div>`).join("");
+  $("exps").innerHTML = KEYS.map(k => {
+    const started = ALL.filter(o => o.tajiribe[k] || o.kirgen[k]).length, done = ALL.filter(o => EXP[k].done(o.tajiribe[k])).length;
+    const qs = ALL.map(o => o.suraq[k]).filter(Boolean), qd = qs.filter(q => q.durys).length;
+    const pct = n ? Math.round(done / n * 100) : 0;
+    return `<div class="sec exp"><h4>${EXP[k].n} <span>${SET[k] === false ? "жабық" : "ашық"}</span></h4><h3 style="display:flex;gap:10px;align-items:center"><span style="color:${SUBJ[EXP[k].s].c};display:flex">${window.SLicon ? SLicon(k, 28) : ""}</span>${EXP[k].t}</h3>
+      <div class="kv"><span>Бастағандар</span><b>${started}</b><span>Орындағандар</span><b>${done}</b><span>«Неге?» дұрыс жауап</span><b>${qd} / ${qs.length}</b></div>
+      <div class="bar" style="--c:${SUBJ[EXP[k].s].c};margin-top:12px;grid-template-columns:1fr 50px"><i style="--w:${pct}%"></i><b>${pct}%</b></div></div>`;
+  }).join("");
+  const top = [...ALL].sort((a, b) => b.upai - a.upai).slice(0, 5);
+  $("top").innerHTML = top.length ? `<table class="st"><tbody>${top.map((o, i) => `<tr><td class="n" style="width:40px;color:var(--dim)">${i + 1}</td><td>${esc(o.aty)} <span class="mut mono" style="font-size:12.5px">${esc(o.login)}</span></td><td class="n" style="text-align:right">${o.upai}</td></tr>`).join("")}</tbody></table>` : `<p class="mut">Әзірге зертханада тіркелген оқушы жоқ.</p>`;
+}
+function rows() {
+  const q = $("q").value.trim().toLowerCase(), so = $("so").value;
+  return ALL.filter(o => (o.aty + " " + o.login).toLowerCase().includes(q)).sort((a, b) => so === "aty" ? a.aty.localeCompare(b.aty, "kk") : so === "songy" ? b.songy - a.songy : b.upai - a.upai);
+}
+function table() {
+  const R = rows();
+  $("tb").innerHTML = R.length ? R.map(o => `<tr class="r" data-u="${o.uid}"><td><b style="font-weight:500">${esc(o.aty)}</b><br><span class="mut mono" style="font-size:12.5px">${esc(o.login)}</span></td><td class="n">${o.upai}</td>
+    ${SK.map(k => { const n = subjDone(o, k), all = window.SLcat.bySubj(k).length; return `<td><span class="tg ${n === all ? "ok" : n ? "mid" : "no"}">${n} / ${all}</span></td>`; }).join("")}
+    <td class="tg">${(() => { const q = Object.values(o.suraq), ok = q.filter(x => x.durys).length; return q.length ? `<span class="tg ${ok === q.length ? "ok" : "mid"}">${ok} / ${q.length}</span>` : `<span class="tg no">—</span>`; })()}</td>
+    <td class="n">${(BAGA[o.uid] && BAGA[o.uid].qorytyndy) || "—"}</td><td class="tg no">${ago(o.songy)}</td></tr>`).join("") : `<tr><td colspan="8" class="mut">Оқушы табылмады</td></tr>`;
+  document.querySelectorAll("#tb tr.r").forEach(tr => tr.onclick = () => detail(tr.dataset.u));
+}
+function detail(uid) {
+  const o = ALL.find(x => x.uid === uid); if (!o) return;
+  const j = Object.entries(o.jetistik).sort((a, b) => b[1].t - a[1].t);
+  $("det").innerHTML = `<div class="det"><div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start">
+      <div><div class="kick">${esc(o.login)} · ${o.upai} ұпай</div><h2 style="margin-top:10px">${esc(o.aty)}</h2><p class="mut" style="font-size:13.5px">Тіркелген: ${o.tirkelgen ? new Date(o.tirkelgen).toLocaleDateString("kk-KZ") : "—"} · соңғы белсенділік: ${ago(o.songy)}</p></div>
+      <div style="display:flex;gap:10px"><button class="b2" id="dx">Жабу</button><button class="b2" id="dd" style="border-color:var(--bad);color:var(--bad)">Нәтижесін өшіру</button></div></div>
+    <div class="cols">${KEYS.map(k => { const d = o.tajiribe[k] || {}, q = o.suraq[k], s = st(o, k);
+      let extra = "";
+      if (k === "fizika") extra = `<span>Өлшеулер</span><b>${(d.rows || []).map(r => `L=${r.L}: ${r.T} с`).join("<br>") || "—"}</b>`;
+      else if (k === "arhimed") extra = `<span>Сұйық саны</span><b>${d.suyyq || 0} / 3</b><span>Өлшеулер</span><b>${(d.rows || []).filter(r => r.FA !== null).map(r => `${({ su: "су", sp: "спирт", tz: "тұзды су" })[r.l] || r.l}: F<sub>A</sub>=${r.FA} Н`).join("<br>") || "—"}</b>`;
+      else { const f = Object.entries(d).filter(([x, v]) => x !== "done" && (typeof v === "number" || typeof v === "string")).slice(0, 3); extra = f.map(([x, v]) => `<span>${esc(x)}</span><b>${esc(typeof v === "number" ? Math.round(v * 100) / 100 : v)}</b>`).join(""); }
+      const bg = BAGA[o.uid] && BAGA[o.uid].bagalar && BAGA[o.uid].bagalar[k];
+      extra += `<span>Баға</span><b style="color:var(--acc)">${bg && bg.b ? bg.b : "қойылмаған"}</b>`;
+      return `<div class="sec"><h4>${EXP[k].n} · ${esc(EXP[k].t)} <span class="tg ${s[0]}">${s[1]}</span></h4><div class="kv">${extra}<span>«Неге?»</span><b>${q ? (q.durys ? `дұрыс · ${q.talpynys}-талпыныс` : `қате · ${q.talpynys} рет`) : "—"}</b></div></div>`; }).join("")}</div>
+    <p style="margin-top:18px">Қорытынды баға: <b class="mono" style="color:var(--acc)">${(BAGA[o.uid] && BAGA[o.uid].qorytyndy) || "—"}</b>${BAGA[o.uid] && BAGA[o.uid].pikir ? ` · пікір: <span class="mut">${esc(BAGA[o.uid].pikir)}</span>` : ""}</p>
+    <div class="sec" style="margin-top:22px"><h4>Жетістіктер <span>${j.length}</span></h4><div class="log" style="max-height:none">${j.length ? j.map(([k, v]) => `<div><i>+${v.upai}</i><span>${esc(v.aty)} <span style="color:var(--dim)">· ${ago(v.t)}</span></span></div>`).join("") : `<span class="empty">Әзірге жоқ</span>`}</div></div></div>`;
+  $("dx").onclick = () => $("det").innerHTML = "";
+  $("dd").onclick = () => {
+    if (!confirm(`«${o.aty}» оқушысының зертханадағы барлық нәтижесі өшеді (бағалары сақталады). Аккаунты сақталады. Жалғастырайық па?`)) return;
+    Promise.all([Y.db.collection("sciencelab").doc(uid).delete(), Y.db.collection("sciencelab_reiting").doc(uid).delete().catch(() => { })]).then(() => { $("det").innerHTML = ""; load(); }).catch(e => alert("Өшірілмеді: " + (e.code || e.message)));
+  };
+  $("det").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+$("q").oninput = table; $("so").onchange = table; $("rf").onclick = load; $("rf2").onclick = load;
+$("csv").onclick = () => {
+  const head = ["Аты", "Логин", "Ұпай", ...KEYS.map(k => EXP[k].n), ...KEYS.map(k => "Неге? " + EXP[k].n), ...KEYS.map(k => "Баға " + EXP[k].n), "Қорытынды баға", "Соңғы белсенділік"];
+  const body = rows().map(o => [o.aty, o.login, o.upai, ...KEYS.map(k => st(o, k)[1]), ...KEYS.map(k => o.suraq[k] ? (o.suraq[k].durys ? "дұрыс" : "қате") : ""), ...KEYS.map(k => bagaOf(o.uid, k) || ""), (BAGA[o.uid] && BAGA[o.uid].qorytyndy) || "", o.songy ? new Date(o.songy).toLocaleString("kk-KZ") : ""]);
+  const csv = "﻿" + [head, ...body].map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(";")).join("\r\n");
+  saveCsv(csv, "zerthana-oqushylar.csv");
+};
+function saveCsv(csv, name) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })); a.download = name; a.click(); }
+
+/* ---------- бағалау ---------- */
+const bagaOf = (uid, k) => { const g = BAGA[uid]; return g && g.bagalar && g.bagalar[k] ? g.bagalar[k].b : null; };
+const orta = (uid) => { const v = KEYS.map(k => bagaOf(uid, k)).filter(Boolean); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+function bagalau() {
+  // сынып сүзгісі: 50 тәжірибе бір кестеге сыймайды, сондықтан сынып бойынша көрсетуге болады
+  const gs = $("bS").value, KS = KEYS.filter(k => !gs || EXP[k].s === gs);
+  $("bWarn").innerHTML = bagaOk ? "" : `<div class="warn">Бағалар жүктелмеді: Firebase ережелері әлі жаңартылмаған. Консольдегі Firestore Database → Rules бөліміне жаңа firestore.rules файлын толық қойып, Publish бас (NUSKAULYK.md).</div>`;
+  $("bth").innerHTML = `<tr><th>Оқушы</th>${KS.map(k => `<th title="${esc(EXP[k].t)}">${EXP[k].n}<br><span style="letter-spacing:0;text-transform:none;color:var(--dim)">${esc(EXP[k].t)}</span></th>`).join("")}<th>Қорытынды</th><th>Оқытушының пікірі</th></tr>`;
+  const q = $("bq").value.trim().toLowerCase();
+  const R = ALL.filter(o => (o.aty + " " + o.login).toLowerCase().includes(q)).sort((a, b) => a.aty.localeCompare(b.aty, "kk"));
+  const opt = (v) => `<option value="">—</option>${[5, 4, 3, 2].map(n => `<option value="${n}" ${v === n ? "selected" : ""}>${n}</option>`).join("")}`;
+  $("btb").innerHTML = R.length ? R.map(o => {
+    const g = BAGA[o.uid] || {}, av = orta(o.uid);
+    return `<tr><td><b style="font-weight:500">${esc(o.aty)}</b><br><span class="mut mono" style="font-size:12.5px">${esc(o.login)}</span></td>
+      ${KS.map(k => { const v = bagaOf(o.uid, k), u = window.SLcat.usynys(o, EXP[k].e);
+        return `<td><select data-u="${o.uid}" data-k="${k}" class="${v ? "set" : ""}">${opt(v)}</select><small>${u ? "ұсыныс: " + u : "ашылмаған"}</small></td>`; }).join("")}
+      <td><select data-u="${o.uid}" data-k="__q" class="${g.qorytyndy ? "set" : ""}">${opt(g.qorytyndy || null)}</select><small>${av ? "орташа: " + av.toFixed(1).replace(".", ",") : "баға жоқ"}</small></td>
+      <td><input data-u="${o.uid}" data-k="__p" value="${esc(g.pikir || "")}" placeholder="Мысалы: Жарайсың, кестені толық толтырдың"></td></tr>`;
+  }).join("") : `<tr><td colspan="${KS.length + 3}" class="mut">Оқушы табылмады</td></tr>`;
+  document.querySelectorAll("#btb select").forEach(el => el.onchange = () => saveBaga(el.dataset.u, el.dataset.k, el.value ? +el.value : null));
+  document.querySelectorAll("#btb input").forEach(el => el.onchange = () => saveBaga(el.dataset.u, "__p", el.value.trim().slice(0, 300)));
+}
+// Бір бағаны сақтау. k: тәжірибенің кілті, "__q" — қорытынды, "__p" — пікір
+function saveBaga(uid, k, v) {
+  const o = ALL.find(x => x.uid === uid), F = firebase.firestore.FieldValue, del = F.delete();
+  const g = BAGA[uid] = BAGA[uid] || {}; g.bagalar = g.bagalar || {};
+  let patch;
+  if (k === "__q") { patch = { qorytyndy: v || del }; if (v) g.qorytyndy = v; else delete g.qorytyndy; }
+  else if (k === "__p") { patch = { pikir: v || del }; if (v) g.pikir = v; else delete g.pikir; }
+  else { patch = { bagalar: { [k]: v ? { b: v, t: Date.now() } : del } }; if (v) g.bagalar[k] = { b: v, t: Date.now() }; else delete g.bagalar[k]; }
+  Object.assign(patch, { aty: o ? o.aty : "", login: o ? o.login : "", ozgertti: Y.user.email.split("@")[0], ozgertilgen: F.serverTimestamp() });
+  return Y.db.collection("sciencelab_baga").doc(uid).set(patch, { merge: true })
+    .then(() => { bagaOk = true; bagalau(); table(); })
+    .catch(e => { bagaOk = false; bagalau(); alert("Баға сақталмады: " + (e.code || e.message) + "\nFirebase ережелерін жаңарту керек (NUSKAULYK.md)."); });
+}
+$("bq").oninput = bagalau; $("bS").onchange = bagalau;
+// Бос орындарға жүйе ұсынған бағаны қою (қойылған бағаларды өзгертпейді)
+$("bAuto").onclick = async () => {
+  if (!confirm("Баға қойылмаған тәжірибелерге жүйе ұсынған баға қойылады, қорытынды баға орташадан есептеледі. Бұрын қойылған бағалар өзгермейді. Жалғастырайық па?")) return;
+  for (const o of ALL) {
+    for (const k of KEYS) { const u = window.SLcat.usynys(o, EXP[k].e); if (u && !bagaOf(o.uid, k)) await saveBaga(o.uid, k, u); }
+    const av = orta(o.uid); if (av && !(BAGA[o.uid] || {}).qorytyndy) await saveBaga(o.uid, "__q", Math.round(av));
+  }
+};
+$("bCsv").onclick = () => {
+  const head = ["Аты", "Логин", ...KEYS.map(k => `${EXP[k].n} ${EXP[k].t}`), "Қорытынды баға", "Пікір"];
+  const body = [...ALL].sort((a, b) => a.aty.localeCompare(b.aty, "kk")).map(o => [o.aty, o.login, ...KEYS.map(k => bagaOf(o.uid, k) || ""), (BAGA[o.uid] || {}).qorytyndy || "", (BAGA[o.uid] || {}).pikir || ""]);
+  saveCsv("\ufeff" + [head, ...body].map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(";")).join("\r\n"), "zerthana-bagalar.csv");
+};
+
+/* ---------- тәжірибелерді ашу/жабу ---------- */
+function switches() {
+  $("sws").innerHTML = KEYS.map(k => `<div class="sw"><div><b>${EXP[k].n} · ${EXP[k].t}</b><small>${SET[k] === false ? "Жабық: оқушылар көрмейді" : "Ашық: барлық оқушыға қолжетімді"}</small></div>
+    <div class="seg" style="width:180px"><button data-k="${k}" data-v="1" class="${SET[k] === false ? "" : "on"}">Ашық</button><button data-k="${k}" data-v="0" class="${SET[k] === false ? "on" : ""}">Жабық</button></div></div>`).join("");
+  document.querySelectorAll("#sws button").forEach(b => b.onclick = () => {
+    const k = b.dataset.k, v = b.dataset.v === "1";
+    Y.db.collection("sciencelab_baptau").doc("negizgi").set({ [k]: v }, { merge: true }).then(() => { SET[k] = v; switches(); overview(); }).catch(e => alert("Сақталмады: " + (e.code || e.message)));
+  });
+}
+</script>
+</body>
+</html>
