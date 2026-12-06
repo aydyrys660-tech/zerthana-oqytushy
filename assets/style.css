@@ -1,0 +1,371 @@
+/* Виртуалдық зертхана · «Күндізгі аспан» стилі (жоғарысы ашық көк, төменге қарай қоюланады) */
+:root{
+  --bg:#2a5279;--bg2:#2e5a85;--bg3:#244a70;--ink:#f4f8fc;--mut:#c4d6e8;--dim:#b0c6de;
+  --line:rgba(244,248,252,.2);--line2:rgba(244,248,252,.32);
+  --acc:#ffd27a;--fiz:#a9c8ec;--g7:#ffd27a;--g8:#a9c8ec;--g9:#c9b6f0;--ok:#a6e3b2;--bad:#ffb4a3;
+  --sky:linear-gradient(180deg,#6f9cc6 0,#4b79a6 380px,#2a5279 760px,#1f3f60 100%);
+  --serif:"Source Serif 4",Georgia,serif;--sans:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;
+  --pad:clamp(16px,4.4vw,64px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#1f3f60}
+body{background:var(--sky) fixed;color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.serif{font-family:var(--serif)}.mono{font-family:var(--mono)}
+.mut{color:var(--mut)}
+
+/* жоғарғы мәзір */
+.top{margin:0 var(--pad);height:76px;display:flex;align-items:center;gap:44px;border-bottom:1px solid var(--line);flex:none}
+.logo{font:600 24px var(--serif);letter-spacing:-.01em;display:flex;align-items:center;gap:12px;white-space:nowrap}
+.logo i{width:22px;height:22px;border:1.5px solid var(--ink);border-radius:50%;position:relative;flex:none}
+.logo i::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--acc)}
+.nv{display:flex;gap:30px;font-size:15px;color:var(--mut)}
+.nv a:hover{color:var(--ink)}
+.nv a.on{color:var(--ink);box-shadow:0 1px 0 var(--ink)}
+.top .r{margin-left:auto;display:flex;align-items:center;gap:22px;font-size:15px;color:var(--mut)}
+.pts{font:400 13px var(--mono);color:var(--mut)}
+.pts b{color:var(--acc);font-weight:500}
+.menu-btn{display:none;width:40px;height:40px;border:1px solid var(--line2);border-radius:3px}
+
+/* батырмалар */
+.b1{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:#fffaf2;color:#1b2a3a;font:500 16px var(--sans);padding:14px 22px;border-radius:3px;white-space:nowrap;transition:opacity .15s}
+.b1:hover{opacity:.88}
+.b1:disabled{opacity:.35;cursor:not-allowed}
+.b2{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--line2);color:var(--ink);font:500 15px var(--sans);padding:12px 18px;border-radius:3px;white-space:nowrap;transition:border-color .15s,background .15s}
+.b2:hover{border-color:var(--ink)}
+.b2.on{background:#fffaf2;color:#1b2a3a;border-color:#fffaf2}
+.b2:disabled{opacity:.35;cursor:not-allowed}
+.b0{display:inline-flex;align-items:center;gap:10px;color:var(--ink);font:500 16px var(--sans);padding:14px 2px;border-bottom:1px solid var(--ink)}
+.top .b1{padding:10px 18px;font-size:14px}
+
+/* басты бет */
+.home{flex:1;display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:24px;padding:0 0 0 var(--pad);position:relative;min-height:560px}
+.hero{padding-top:56px;position:relative;z-index:3}
+.kick{font:500 12.5px var(--mono);letter-spacing:.14em;color:var(--mut);display:flex;align-items:center;gap:12px;text-transform:uppercase}
+.kick::before{content:"";width:28px;height:1px;background:var(--acc);flex:none}
+.hero h1{font:400 clamp(44px,5.2vw,74px)/1.02 var(--serif);letter-spacing:-.025em;margin:26px 0}
+.hero h1 em{font-style:italic;color:var(--acc)}
+.lead{font-size:18px;line-height:1.6;color:var(--mut);max-width:500px;margin-bottom:34px}
+.lead b{color:var(--ink);font-weight:500}
+.act{display:flex;align-items:center;gap:30px;flex-wrap:wrap}
+.home .stage{min-height:600px;overflow:visible}
+.hero{padding-bottom:48px}
+.cap{position:absolute;left:20px;right:var(--pad);bottom:22px;font:400 12.5px var(--mono);color:var(--mut);letter-spacing:.02em;z-index:3}
+.cap b{color:var(--ink);font-weight:500}
+.subj{margin:40px var(--pad) 0;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.subj > a{padding:26px 30px 34px 0;position:relative;display:block;transition:background .2s}
+.subj > a + a{padding-left:30px;border-left:1px solid var(--line)}
+.subj > a:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.subj .n{font:500 12.5px var(--mono);color:var(--mut);letter-spacing:.1em;display:flex;align-items:center;gap:10px}
+.subj .n i{width:8px;height:8px;background:var(--c)}
+.subj h3{font:400 30px var(--serif);letter-spacing:-.015em;margin:12px 0 8px}
+.subj p{font-size:14.5px;line-height:1.5;color:var(--mut);max-width:330px}
+.subj .go{position:absolute;right:30px;top:62px;font-size:22px;color:var(--mut)}
+.subj > a:last-child .go,.subj > a:last-child .cn{right:0}
+.subj .cn{position:absolute;right:30px;top:26px;font:400 12.5px var(--mono);color:var(--mut)}
+.foot{margin:0 var(--pad);padding:22px 0 28px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;font:400 12.5px var(--mono);color:var(--dim);flex-wrap:wrap}
+
+/* 3D сахна және белгілер */
+.stage{position:relative;overflow:hidden;min-width:0}
+.stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;outline:none}
+.stage svg.ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.lb{position:absolute;z-index:3;font:400 12.5px/1.45 var(--mono);color:var(--ink);white-space:nowrap;pointer-events:none}
+.lb small{display:block;color:var(--mut)}
+.lb u{text-decoration:none;color:var(--acc);margin-right:8px}
+.hint{position:absolute;left:16px;bottom:14px;z-index:3;font:400 12px var(--mono);color:var(--dim)}
+
+/* тәжірибе беті */
+.lab{flex:1;display:grid;grid-template-columns:300px minmax(0,1fr) 340px;margin:0 var(--pad);min-height:calc(100vh - 76px)}
+.lab > aside{padding:28px 0 32px;display:flex;flex-direction:column;gap:22px;min-width:0}
+.lab > aside.l{padding-right:28px;border-right:1px solid var(--line)}
+.lab > aside.r{padding-left:28px;border-left:1px solid var(--line)}
+.lab .stage{position:sticky;top:0;height:calc(100vh - 76px);min-height:520px;max-height:900px}
+.ttl .crumb{font:500 12px var(--mono);letter-spacing:.12em;color:var(--mut);text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.ttl .crumb i{width:8px;height:8px;background:var(--c);flex:none}
+.ttl h1{font:400 32px/1.1 var(--serif);letter-spacing:-.02em;margin-top:12px}
+.ttl p{font-size:14.5px;color:var(--mut);margin-top:10px;line-height:1.55}
+.sec{display:flex;flex-direction:column;gap:10px}
+.sec > h4{font:500 11.5px var(--mono);letter-spacing:.14em;color:var(--mut);text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.sec > h4 span{color:var(--dim);letter-spacing:.04em}
+
+/* жүгірткі */
+.sl{display:flex;flex-direction:column;gap:8px}
+.sl .tt{display:flex;justify-content:space-between;align-items:baseline;font-size:14px}
+.sl .tt b{font:500 14px var(--mono);color:var(--ink)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:20px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--ink) var(--p,50%),var(--line2) var(--p,50%))}
+input[type=range]::-moz-range-track{height:2px;background:var(--line2)}
+input[type=range]::-moz-range-progress{height:2px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--bg);border:1.5px solid var(--ink);margin-top:-6px}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--bg);border:1.5px solid var(--ink)}
+.seg{display:flex;border:1px solid var(--line2);border-radius:3px}
+.seg button{flex:1;padding:9px 4px;font-size:14px;color:var(--mut)}
+.seg button + button{border-left:1px solid var(--line2)}
+.seg button.on{background:#fffaf2;color:#1b2a3a}
+
+/* нәтиже */
+.big{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}
+.big small{font:500 11.5px var(--mono);letter-spacing:.12em;color:var(--mut);display:block;margin-bottom:4px}
+.big b{font:400 44px/1 var(--serif);letter-spacing:-.02em}
+.big .fm{font:italic 400 17px var(--serif);color:var(--mut)}
+.kv{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:14px}
+.kv span{color:var(--mut)}.kv b{font:500 14px var(--mono);text-align:right}
+.chart{width:100%;height:130px;display:block;border:1px solid var(--line)}
+.bar{display:grid;grid-template-columns:34px 1fr 70px;align-items:center;gap:10px;font:400 13px var(--mono)}
+.bar i{height:6px;background:var(--line);position:relative}
+.bar i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w,0%);background:var(--c)}
+.bar b{text-align:right;font-weight:500}
+
+/* журнал */
+.log{display:flex;flex-direction:column;gap:12px;max-height:240px;overflow:auto;padding-right:4px}
+.log div{display:grid;grid-template-columns:24px 1fr;gap:10px;font-size:14px;line-height:1.5;color:var(--mut)}
+.log div i{font:500 12px var(--mono);font-style:normal;color:var(--dim);padding-top:2px}
+.log div b{color:var(--ink);font-weight:500}
+.log div:last-child{color:var(--ink)}
+.log div:last-child i{color:var(--acc)}
+.log .empty{display:block;color:var(--dim);font-size:13.5px}
+.eq{border:1px solid var(--line);padding:14px;text-align:center;font:italic 400 20px var(--serif)}
+.eq small{display:block;font:500 11px var(--mono);letter-spacing:.14em;color:var(--mut);font-style:normal;margin-bottom:6px}
+table.res{width:100%;border-collapse:collapse;font:400 13px var(--mono)}
+table.res th{font-weight:500;color:var(--mut);text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)}
+table.res td{text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)}
+table.res th:first-child,table.res td:first-child{text-align:left}
+
+/* сұрақ */
+.qz b{display:block;font:500 15.5px/1.4 var(--serif);margin-bottom:10px}
+.qz button{display:grid;grid-template-columns:22px 1fr;gap:10px;width:100%;text-align:left;padding:9px 10px;border:1px solid var(--line);border-radius:3px;font-size:14px;margin-bottom:6px;color:var(--mut);transition:border-color .15s}
+.qz button:hover{border-color:var(--line2);color:var(--ink)}
+.qz button u{text-decoration:none;font:500 12px var(--mono);color:var(--dim);padding-top:2px}
+.qz button.ok{border-color:var(--ok);color:var(--ink)}.qz button.ok u{color:var(--ok)}
+.qz button.no{border-color:var(--bad);color:var(--mut)}.qz button.no u{color:var(--bad)}
+.qz .why{font-size:13.5px;color:var(--mut);margin-top:4px;display:none}
+.qz.done .why{display:block}
+
+/* тәжірибе басқару тақтасы */
+.dock{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:10px;padding:10px;background:rgba(31,63,96,.9);border:1px solid var(--line);backdrop-filter:blur(8px);max-width:calc(100% - 24px)}
+.dock .stx{font-size:14px;line-height:1.35;padding:0 8px;min-width:190px;max-width:260px}
+.dock .stx small{display:block;font:500 11px var(--mono);letter-spacing:.12em;color:var(--mut)}
+.cnt{display:flex;align-items:center;border:1px solid var(--line2);border-radius:3px}
+.cnt button{width:36px;height:42px;font:400 18px var(--mono)}
+.cnt b{min-width:78px;text-align:center;font:500 14px var(--mono)}
+.steps{display:flex;gap:6px;align-items:center;font:400 12px var(--mono);color:var(--mut)}
+.steps i{width:22px;height:3px;background:var(--line2)}
+.steps i.on{background:var(--c)}
+.toast{position:fixed;right:24px;bottom:24px;z-index:50;background:var(--bg3);border:1px solid var(--line2);padding:12px 16px;font-size:14px;transform:translateY(20px);opacity:0;transition:all .3s;max-width:320px}
+.toast.show{transform:none;opacity:1}
+.toast small{display:block;font:400 12px var(--mono);color:var(--acc)}
+
+/* мобильді */
+@media (max-width:1180px){
+  .lab{grid-template-columns:280px minmax(0,1fr)}
+  .lab > aside.r{grid-column:1 / -1;border-left:0;padding-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
+}
+@media (max-width:900px){
+  .top{gap:16px}
+  .nv{display:none;position:absolute;top:76px;left:0;right:0;background:var(--bg2);flex-direction:column;gap:0;z-index:40;border-bottom:1px solid var(--line)}
+  .nv.open{display:flex}
+  .nv a{padding:14px var(--pad);border-top:1px solid var(--line)}
+  .nv a.on{box-shadow:none}
+  .menu-btn{display:grid;place-items:center}
+  .top .r .hide-s{display:none}
+  .home{grid-template-columns:1fr;padding:0 var(--pad)}
+  .hero{padding-top:36px}
+  .home .stage{min-height:380px;margin:0 calc(-1 * var(--pad))}
+  .cap{left:var(--pad)}
+  .home .stage{overflow:hidden}
+  .subj{grid-template-columns:1fr}
+  .subj > a + a{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+  .subj .go,.subj .cnt,.subj > a:last-child .go,.subj > a:last-child .cn{right:0}
+  .lab{grid-template-columns:1fr}
+  .lab .stage{order:-1;position:relative;height:64vh;min-height:380px;margin:0 calc(-1 * var(--pad))}
+  .lab > aside.l{border-right:0;padding-right:0}
+  .lab > aside.r{display:flex}
+  .top .r{gap:12px}
+  .top .r .b1{display:none}
+  .pts{white-space:nowrap}
+  .dock{bottom:8px;gap:6px;padding:6px;flex-wrap:nowrap;max-width:calc(100% - 12px)}
+  .dock .b1,.dock .b2{padding:9px 11px;font-size:13px;min-width:0!important}
+  .dock .seg{width:auto!important}
+  .dock .seg button{padding:7px 8px;font-size:13px}
+  .cnt button{width:30px;height:36px}
+  .cnt b{min-width:58px;font-size:13px}
+  .dock .stx{display:none}
+  .lb small{display:none}
+}
+
+/* тәжірибе қозғалтқышы (lab.js): нұсқаулық, түсіндірме, сөздік */
+.gd{display:flex;flex-direction:column;gap:2px}
+.gd .s{display:grid;grid-template-columns:26px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);opacity:.55}
+.gd .s i{font:500 12px var(--mono);font-style:normal;color:var(--dim);width:22px;height:22px;border:1px solid var(--line2);border-radius:50%;display:grid;place-items:center}
+.gd .s b{font:500 14.5px var(--sans);display:block}
+.gd .s p{font-size:13.5px;line-height:1.5;color:var(--mut);margin-top:3px;display:none}
+.gd .s p.why{font-style:italic}
+.gd .s.ok{opacity:.8}.gd .s.ok i{border-color:var(--ok);color:var(--ok)}
+.gd .s.cur{opacity:1}.gd .s.cur i{border-color:var(--acc);color:var(--acc)}
+.gd .s.cur p{display:block}
+.exp{border:1px solid var(--line2);padding:14px;font-size:14px;line-height:1.6}
+.exp small{display:block;font:500 11px var(--mono);letter-spacing:.14em;color:var(--acc);margin-bottom:6px}
+.exp .w{font:italic 400 15px var(--serif);color:var(--mut);margin-top:8px}
+.gl{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;font-size:13.5px;line-height:1.5;color:var(--mut)}
+.gl b{font:500 13px var(--mono);color:var(--ink);white-space:nowrap}
+.tw{max-height:220px;overflow:auto}
+table.res td.r{color:var(--mut)}
+.seg.sm button{font-size:13px;padding:8px 2px}
+.seg button:disabled,.b1:disabled,.b2:disabled{opacity:.4;cursor:not-allowed}
+
+/* =========================================================
+   ЖАҢА ДИЗАЙН (4-кезең): шыны карточкалар, торлы «дәптер» фоны,
+   жабысқақ мәзір, дөңгелек батырмалар, белгішелер
+   ========================================================= */
+:root{--card:rgba(255,255,255,.075);--card2:rgba(255,255,255,.12);--cardB:rgba(255,255,255,.16);--rad:16px;--shadow:0 10px 30px rgba(8,24,44,.28)}
+body{background:
+  radial-gradient(1100px 520px at 85% -10%,rgba(255,210,122,.16),transparent 60%),
+  radial-gradient(900px 600px at -10% 30%,rgba(127,176,222,.22),transparent 60%),
+  linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/28px 28px,
+  linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/28px 28px,
+  var(--sky) fixed}
+/* жабысқақ мәзір */
+.top{position:sticky;top:0;z-index:30;margin:0;padding:0 var(--pad);background:rgba(36,72,108,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.12)}
+.logo i{width:26px;height:26px;border:0;background:conic-gradient(from 200deg,#ffd27a,#7fb0de,#c9b6f0,#ffd27a);box-shadow:0 0 18px rgba(255,210,122,.45)}
+.logo i::after{width:10px;height:10px;margin:-5px;background:#1f3f60}
+.nv{gap:6px}
+.nv a{padding:8px 14px;border-radius:999px;transition:background .15s,color .15s}
+.nv a:hover{background:rgba(255,255,255,.08)}
+.nv a.on{background:rgba(255,255,255,.16);box-shadow:none;color:var(--ink)}
+.pts{background:rgba(255,210,122,.12);border:1px solid rgba(255,210,122,.3);padding:6px 12px;border-radius:999px}
+/* батырмалар */
+.b1{border-radius:12px;background:linear-gradient(180deg,#fffaf0,#ffe6b0);box-shadow:0 6px 18px rgba(8,24,44,.25);transition:transform .15s,box-shadow .15s,opacity .15s}
+.b1:hover{opacity:1;transform:translateY(-1px);box-shadow:0 10px 24px rgba(8,24,44,.32)}
+.b2{border-radius:12px;background:rgba(255,255,255,.06)}
+.b2:hover{background:rgba(255,255,255,.12)}
+.seg{border-radius:12px;overflow:hidden;background:rgba(255,255,255,.04)}
+.seg button.on{background:linear-gradient(180deg,#fffaf0,#ffe6b0)}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--acc) var(--p,50%),rgba(255,255,255,.22) var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{width:18px;height:18px;margin-top:-7px;background:#fffaf0;border:3px solid var(--acc);box-shadow:0 2px 8px rgba(0,0,0,.3)}
+input[type=range]::-moz-range-track{height:4px;border-radius:4px}
+input[type=range]::-moz-range-progress{height:4px;border-radius:4px;background:var(--acc)}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;background:#fffaf0;border:3px solid var(--acc)}
+.foot{margin-top:30px}
+.ico{flex:none}
+
+/* --- тәжірибе беті: үш баған карточкалар, сахна дөңгелектелген --- */
+.lab{gap:18px;padding:18px 0;min-height:calc(100vh - 76px)}
+.lab > aside.l,.lab > aside.r{border:0!important;padding:0!important;gap:14px}
+.lab .ttl{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border:1px solid var(--cardB);border-radius:var(--rad);padding:18px;box-shadow:var(--shadow)}
+.ttl .ticon{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:14px;background:rgba(255,255,255,.1);color:var(--c,var(--acc));margin-bottom:10px}
+.lab .sec,.lab .exp{background:var(--card);border:1px solid var(--cardB);border-radius:var(--rad);padding:14px 16px}
+.lab .sec > h4{border-bottom-color:rgba(255,255,255,.1)}
+.lab .stage{top:92px;height:calc(100vh - 110px);border-radius:22px;border:1px solid var(--cardB);box-shadow:var(--shadow),inset 0 0 80px rgba(8,24,44,.25);background:radial-gradient(120% 90% at 50% 0%,rgba(255,255,255,.12),rgba(255,255,255,0) 60%)}
+.lab .chart{border-radius:10px;border-color:rgba(255,255,255,.12);background:rgba(8,24,44,.18)}
+.big b{background:linear-gradient(180deg,#fff,#ffe6b0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.qz button{border-radius:10px}
+.gd .s.cur{background:rgba(255,210,122,.06);border-radius:10px;padding-left:6px;padding-right:6px}
+/* басқару тақтасы: сыймаса екі қатарға түседі, батырмалар кесілмейді */
+.dock{border-radius:18px;flex-wrap:wrap;justify-content:center;gap:8px;max-width:calc(100% - 24px);width:max-content;background:rgba(20,44,70,.82);border-color:rgba(255,255,255,.18);box-shadow:var(--shadow)}
+.dock .stx{min-width:0;max-width:none;flex:1 1 150px;white-space:normal}
+.dock .stx span{white-space:nowrap}
+.dock .b1,.dock .b2{padding:11px 16px;font-size:15px}
+.toast{border-radius:14px;box-shadow:var(--shadow)}
+.lb{background:rgba(20,44,70,.55);padding:3px 8px;border-radius:8px;backdrop-filter:blur(4px)}
+.lb small{color:var(--mut)}
+
+/* --- басты бет, сынып беті, профиль: карточкалар --- */
+.subj{gap:16px;border-top:0}
+.subj > a,.subj > div{background:var(--card);border:1px solid var(--cardB)!important;border-radius:var(--rad);padding:24px!important;transition:transform .2s,background .2s;box-shadow:var(--shadow)}
+.subj > a:hover{transform:translateY(-3px);background:var(--card2)}
+.subj .go,.subj .cn,.subj > a:last-child .go,.subj > a:last-child .cn{right:24px}
+.subj .icons{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;color:var(--c)}
+.subj .icons span{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.08)}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:-14px 0 28px}
+.chips span{font:500 13px var(--mono);padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid var(--cardB)}
+.chips b{color:var(--acc);font-weight:600}
+@media (max-width:900px){.subj{gap:12px}.lab{gap:12px}.lab .stage{border-radius:0;top:0;height:64vh}.top .r .pts{display:none}}
+.subj h3{padding-right:40px}
+.subj .go{top:auto;bottom:24px}
+/* оқытушы бөлімі: карточкалар */
+.adm .cards{background:var(--card);border:1px solid var(--cardB);border-radius:var(--rad);box-shadow:var(--shadow);padding:0 20px}
+.adm .grid2 .sec{background:var(--card);border:1px solid var(--cardB);border-radius:var(--rad);padding:16px;box-shadow:var(--shadow)}
+.adm .det{border-radius:var(--rad);background:var(--card);border-color:var(--cardB)}
+.adm .tool input,.adm .tool select{border-radius:12px}
+.adm table.st,.adm .scroll{border-radius:var(--rad)}
+.adm .scroll{background:var(--card);border:1px solid var(--cardB);padding:6px 12px}
+.adm .sw{background:var(--card);border:1px solid var(--cardB)!important;border-radius:var(--rad);padding:16px 18px;margin-bottom:10px}
+.gate{background:var(--card);border:1px solid var(--cardB);border-radius:22px;padding:30px;box-shadow:var(--shadow)}
+.auth .form{background:var(--card);border:1px solid var(--cardB);border-radius:22px;padding:34px!important;margin:40px 0 40px 40px;box-shadow:var(--shadow);height:max-content}
+.auth .side{border-right:0!important}
+.f input{border-radius:12px}
+.two a{border-radius:var(--rad);background:var(--card);border:1px solid var(--cardB)!important;padding:30px!important;transition:transform .2s,background .2s}
+.two{gap:16px;border:0}
+.two a:hover{transform:translateY(-3px);background:var(--card2)}
+@media (max-width:900px){.auth .form{margin:20px 0}}
+
+/* басқару тақтасы сахнаның астында (kit.js --dh айнымалысын қояды) */
+.stage.has-dock canvas{height:calc(100% - var(--dh,0px))!important}
+.stage.has-dock svg.ov{height:calc(100% - var(--dh,0px))}
+.stage.has-dock .dock{left:12px;right:12px;bottom:8px;transform:none;width:auto;max-width:none;justify-content:center;border-radius:16px}
+
+/* =========================================================
+   5-КЕЗЕҢ: «ТҮНГІ ЗЕРТХАНА» ДИЗАЙНЫ
+   қою көк-күлгін фон, жылжып тұратын аврора сәулелері, жұлдыздар,
+   жарқыраған батырмалар мен градиент жазулар
+   ========================================================= */
+:root{
+  --bg:#070b1a;--bg2:#0f1733;--bg3:#141d40;--ink:#eef2ff;--mut:#aab5d8;--dim:#7d89b2;
+  --line:rgba(255,255,255,.1);--line2:rgba(255,255,255,.18);
+  --acc:#ffd27a;--acc2:#ff9ecb;--g7:#fbbf24;--g8:#38bdf8;--g9:#c084fc;--fiz:#38bdf8;--ok:#6ee7b7;--bad:#fda4af;
+  --card:rgba(255,255,255,.055);--card2:rgba(255,255,255,.095);--cardB:rgba(255,255,255,.12);--shadow:0 18px 50px rgba(0,0,0,.45);
+  --grad:linear-gradient(100deg,#ffd27a 0%,#ff9ecb 45%,#c084fc 100%);
+}
+html{background:radial-gradient(1200px 800px at 50% -10%,#1b2556 0%,#0b1130 45%,#070b1a 100%) fixed #070b1a}
+body{background:transparent!important;position:relative}
+body::before{content:"";position:fixed;inset:-20%;z-index:-2;pointer-events:none;filter:blur(50px);
+  background:radial-gradient(38% 32% at 18% 22%,rgba(56,189,248,.38),transparent 70%),
+             radial-gradient(34% 30% at 82% 14%,rgba(192,132,252,.4),transparent 70%),
+             radial-gradient(40% 34% at 62% 88%,rgba(251,191,36,.2),transparent 70%),
+             radial-gradient(30% 26% at 10% 85%,rgba(110,231,183,.16),transparent 70%);
+  animation:aurora 26s ease-in-out infinite alternate}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55;
+  background-image:radial-gradient(1.2px 1.2px at 24px 36px,#fff 50%,transparent 52%),radial-gradient(1px 1px at 120px 90px,#cfe3ff 50%,transparent 52%),
+    radial-gradient(1.4px 1.4px at 180px 160px,#fff 50%,transparent 52%),radial-gradient(1px 1px at 60px 190px,#ffe7b8 50%,transparent 52%),
+    linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:220px 220px,260px 260px,300px 300px,340px 340px,32px 32px,32px 32px;animation:twinkle 6s ease-in-out infinite alternate}
+@keyframes aurora{0%{transform:translate3d(0,0,0) rotate(0) scale(1)}50%{transform:translate3d(4%,-3%,0) rotate(8deg) scale(1.08)}100%{transform:translate3d(-4%,3%,0) rotate(-6deg) scale(1.02)}}
+@keyframes twinkle{from{opacity:.35}to{opacity:.65}}
+@media (prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
+.top{background:rgba(9,13,34,.62)!important;border-bottom-color:rgba(255,255,255,.08)!important}
+.logo{background:none}
+.logo i{background:conic-gradient(from 200deg,#ffd27a,#ff9ecb,#c084fc,#38bdf8,#ffd27a);box-shadow:0 0 24px rgba(192,132,252,.6)}
+.logo i::after{background:#0b1130}
+.hero h1 em,.rt h1 em,.pick h1 em,.auth .side h1 em{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent!important;font-style:italic}
+.hero h1{text-shadow:0 0 60px rgba(192,132,252,.25)}
+.kick::before{background:var(--grad);height:2px}
+.b1{background:var(--grad)!important;color:#1a1033!important;box-shadow:0 8px 30px rgba(255,158,203,.35),inset 0 1px 0 rgba(255,255,255,.5)!important}
+.b1:hover{box-shadow:0 12px 40px rgba(255,158,203,.5),inset 0 1px 0 rgba(255,255,255,.5)!important}
+.b2{border-color:rgba(255,255,255,.18)}
+.b0{border-bottom:2px solid transparent;border-image:var(--grad) 1}
+.seg button.on{background:var(--grad)!important;color:#1a1033}
+.nv a.on{background:linear-gradient(135deg,rgba(255,210,122,.2),rgba(192,132,252,.2))!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.pts{background:rgba(255,210,122,.1);border-color:rgba(255,210,122,.35)}
+input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,#ffd27a 0,#ff9ecb calc(var(--p,50%) * .6),#c084fc var(--p,50%),rgba(255,255,255,.14) var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{border-color:#ff9ecb;box-shadow:0 0 14px rgba(255,158,203,.7)}
+input[type=range]::-moz-range-progress{background:linear-gradient(90deg,#ffd27a,#c084fc)}
+.big b,.cards b,.pd .sc{background:var(--grad)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+.subj > a,.subj > div,.ex,.lab .sec,.lab .exp,.lab .ttl,.list,.pd,.gate,.auth .form,.two a,.adm .cards,.adm .grid2 .sec,.charts .sec,.adm .scroll,.adm .sw,.adm .det{
+  background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.025))!important;border:1px solid rgba(255,255,255,.11)!important;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.subj > a:hover,.ex:hover,.two a:hover{border-color:rgba(255,210,122,.35)!important;box-shadow:0 18px 50px rgba(0,0,0,.45),0 0 0 1px rgba(255,210,122,.15),0 0 40px rgba(192,132,252,.15)!important}
+.lab .stage{border-color:rgba(255,255,255,.12)!important;background:radial-gradient(90% 70% at 50% 0%,rgba(56,189,248,.16),transparent 60%),radial-gradient(70% 60% at 50% 110%,rgba(192,132,252,.18),transparent 60%),rgba(6,10,26,.35)!important;box-shadow:0 25px 60px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.04)!important}
+.home .stage{background:radial-gradient(60% 50% at 55% 60%,rgba(56,189,248,.18),transparent 70%)}
+.dock{background:rgba(10,14,36,.85)!important;border:1px solid rgba(255,255,255,.14)!important}
+.lb{background:rgba(9,13,34,.72)!important;border:1px solid rgba(255,255,255,.08)}
+.lb u{color:var(--acc2)!important}
+.exp small,.toast small{color:var(--acc2)!important}
+.toast{background:rgba(15,23,51,.92)!important;border-color:rgba(255,158,203,.35)!important}
+.chips span{background:rgba(255,255,255,.06)}
+.chips b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ex::before{height:3px;background:linear-gradient(90deg,var(--c),transparent)!important}
+.ttl .ticon,.ex .icb,.subj .icons span{background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.18),rgba(255,255,255,.04))!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 0 24px color-mix(in srgb,var(--c,#c084fc) 25%,transparent)}
+.tabs a.on,.tabs button.on{border-bottom-color:#ff9ecb}
+table.res th,table.st th{color:var(--mut)}
+.foot{border-top-color:rgba(255,255,255,.08)}
